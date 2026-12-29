@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="am">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Smart Fresh Hub | GPA & Exam Center</title>
+  <style>
+    :root{--bg:#f4f7fb;--card:#fff;--primary:#1d4ed8;--ink:#0f172a;--muted:#475569;--border:#e2e8f0}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:system-ui,-apple-system,"Noto Sans Ethiopic",sans-serif;background:var(--bg);color:var(--ink);padding:14px 12px 60px;line-height:1.5}
+    .wrap{max-width:600px;margin:0 auto}
+    header{background:linear-gradient(135deg,#1d4ed8,#0f172a);color:#fff;border-radius:16px;padding:22px 16px;text-align:center;margin-bottom:14px}
+    header h1{font-size:1.4rem;margin-bottom:4px}
+    header p{font-size:.9rem;opacity:.9}
+    .tabs{display:flex;gap:8px;margin-bottom:14px}
+    .tab{flex:1;padding:10px 6px;border:1px solid var(--border);background:#fff;border-radius:10px;font-weight:700;font-size:.88rem;cursor:pointer}
+    .tab.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:12px}
+    .card h2{font-size:1.05rem;color:var(--primary);margin-bottom:10px;border-bottom:1px solid var(--border);padding-bottom:6px}
+    .course-row{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:8px;margin-bottom:8px}
+    input,select{width:100%;padding:9px;border:1px solid var(--border);border-radius:8px;font-family:inherit;font-size:.92rem;background:#fff}
+    .btn{display:block;width:100%;text-align:center;padding:11px;border-radius:10px;border:none;font-weight:700;cursor:pointer;margin-top:8px;text-decoration:none;font-size:.95rem}
+    .btn-primary{background:var(--primary);color:#fff}
+    .btn-tg{background:#0284c7;color:#fff}
+    .btn-dark{background:#1e293b;color:#fff}
+    .result-box{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:12px;text-align:center;margin-top:12px}
+    .gpa-num{font-size:2rem;font-weight:800;color:var(--primary)}
+    .badge{display:inline-block;background:#fef3c7;color:#92400e;font-size:.75rem;font-weight:700;padding:3px 8px;border-radius:99px;margin-bottom:6px}
+    .pay-box{background:#f8fafc;border:1px dashed var(--border);border-radius:10px;padding:12px;margin-top:10px}
+    .hidden{display:none}
+    .item{padding:10px 0;border-bottom:1px dashed var(--border)}
+    .item:last-child{border-bottom:none}
+    .item h3{font-size:.95rem;margin-bottom:3px}
+    .item p{font-size:.86rem;color:var(--muted)}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Smart Fresh Hub</h1>
+    <p>GPA ማስያ • ነጻ ናሙና ኖቶች • የፈተና መርጃ (Premium)</p>
+  </header>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('gpaTab',this)">GPA ማስያ</button>
+    <button class="tab" onclick="showTab('freeTab',this)">ነጻ ኖቶች</button>
+    <button class="tab" onclick="showTab('proTab',this)">🔒 Premium</button>
+  </div>
+
+  <!-- TAB 1: GPA Calculator -->
+  <section id="gpaTab" class="card">
+    <h2>1. Smart GPA Calculator (ነጻ)</h2>
+    <p style="font-size:.86rem;color:var(--muted);margin-bottom:10px">የኮርሱን ክሬዲት ሰዓት እና የሚጠብቁትን ወይም ያገኙትን ውጤት ያስገቡ፦</p>
+    <div id="courses"></div>
+    <button class="btn btn-dark" onclick="addCourse()">+ ተጨማሪ ኮርስ ጨምር</button>
+    <button class="btn btn-primary" onclick="calcGPA()">GPA አስላ</button>
+    <div class="result-box" id="gpaResult" style="display:none">
+      <div style="font-size:.85rem;color:var(--muted)">የእርስዎ ሴሚስተር GPA</div>
+      <div class="gpa-num" id="gpaValue">0.00</div>
+      <div id="gpaMsg" style="font-size:.88rem;font-weight:600;margin-top:4px"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: Free Notes -->
+  <section id="freeTab" class="card hidden">
+    <h2>2. ነጻ ናሙና ኖቶችና ፈተናዎች</h2>
+    <div class="item">
+      <h3>General Physics — Chapter 1 Summary</h3>
+      <p>Vectors, units, dimensions እና ዋና ዋና ፎርሙላዎች (ነጻ ናሙና)።</p>
+    </div>
+    <div class="item">
+      <h3>Mathematics — Logic & Sets Quick Guide</h3>
+      <p>Propositions, truth tables እና set operations ቀላል ማጠቃለያ።</p>
+    </div>
+    <div class="item">
+      <h3>Logic & Critical Thinking — Key Terms</h3>
+      <p>Arguments, premises, conclusions እና fallacies መግቢያ።</p>
+    </div>
+    <button class="btn btn-primary" onclick="document.querySelectorAll('.tab')[2].click()">ሙሉ ያለፉ ፈተናዎችን ከመልስ ጋር ክፈት 🔒</button>
+  </section>
+
+  <!-- TAB 3: Premium Secret Telegram -->
+  <section id="proTab" class="card hidden">
+    <span class="badge">PREMIUM • 100 ብር ብቻ</span>
+    <h2>3. ሙሉ Midterm & Final Exam Bank (Secret Channel)</h2>
+    <p style="font-size:.88rem;color:var(--muted);margin-bottom:10px">
+      ሁሉንም ያለፉ ፈተናዎች ከሙሉ መልስና ማብራሪያ ጋር በPrivate Telegram Channel ውስጥ ያግኙ።
+    </p>
+
+    <div class="pay-box">
+      <p style="font-weight:700;margin-bottom:6px">እንዴት መግባት ይቻላል?</p>
+      <p style="font-size:.86rem">1. ለ<strong>100 ብር</strong> Premium የክፍያ መመሪያ በTelegram ይጠይቁ።</p>
+      <p style="font-size:.86rem;margin-top:4px">2. ክፍያ ከፈጸሙ በኋላ Screenshot ይላኩ — የ<strong>Secret Telegram Channel</strong> ሊንክ በግል ይደርስዎታል።</p>
+      <a class="btn btn-tg" href="https://t.me/gracious51" target="_blank">በTelegram (@gracious51) ክፍያ ይጠይቁ</a>
+    </div>
+
+    <div style="margin-top:12px;font-size:.84rem;color:var(--muted)">
+      💡 የSecret Channel ሊንክ ክፍያ ከተረጋገጠ በኋላ በግል ብቻ ይላካል።
+    </div>
+  </section>
+</div>
+
+<script>
+const gradeMap = {'A+':4,'A':4,'A-':3.75,'B+':3.5,'B':3,'B-':2.75,'C+':2.5,'C':2,'C-':1.75,'D':1,'F':0};
+
+function showTab(id, el){
+  document.querySelectorAll('section').forEach(s=>s.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function addCourse(name='', cr=3){
+  const root = document.getElementById('courses');
+  const row = document.createElement('div');
+  row.className = 'course-row';
+  row.innerHTML = `
+    <input placeholder="ኮርስ (ምሳሌ: Physics)" value="${name}" />
+    <input type="number" class="cr" placeholder="Credit" value="${cr}" min="1" max="10" />
+    <select class="gr">
+      <option value="A">A (4.0)</option>
+      <option value="A-">A- (3.75)</option>
+      <option value="B+">B+ (3.5)</option>
+      <option value="B">B (3.0)</option>
+      <option value="B-">B- (2.75)</option>
+      <option value="C+">C+ (2.5)</option>
+      <option value="C">C (2.0)</option>
+      <option value="C-">C- (1.75)</option>
+      <option value="D">D (1.0)</option>
+      <option value="F">F (0.0)</option>
+    </select>`;
+  root.appendChild(row);
+}
+
+function calcGPA(){
+  const crs = document.querySelectorAll('.cr');
+  const grs = document.querySelectorAll('.gr');
+  let totalPts = 0, totalCr = 0;
+  crs.forEach((c, i)=>{
+    const cr = parseFloat(c.value) || 0;
+    const g = gradeMap[grs[i].value] ?? 0;
+    totalPts += cr * g;
+    totalCr += cr;
+  });
+  if(totalCr === 0) return;
+  const gpa = (totalPts / totalCr).toFixed(2);
+  document.getElementById('gpaValue').textContent = gpa;
+  const msg = gpa >= 3.75 ? '🔥 በጣም ምርጥ ውጤት! 4.0 መድረስ ትችላለህ!'
+            : gpa >= 3.0 ? '👍 ጥሩ ውጤት ነው፣ ትንሽ ተጨማሪ ልምምድ ያሻል።'
+            : '💪 ተጨማሪ ጥናትና የፈተና ልምምድ (Past Exams) ይጠቅምሃል።';
+  document.getElementById('gpaMsg').textContent = msg;
+  document.getElementById('gpaResult').style.display = 'block';
+}
+
+addCourse('General Physics', 3);
+addCourse('Mathematics', 3);
+addCourse('Logic & Critical Thinking', 3);
+addCourse('General Psychology', 3);
+</script>
+</body>
+</html>
